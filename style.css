@@ -1,0 +1,145 @@
+/* Reset: remove margens padrão e garante que o tamanho dos elementos seja preciso */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* Um gradiente suave que combina com o seu vermelho de destaque */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c9381f22 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.perfil {
+    background-color: white;
+    padding: 40px;
+    width: 350px;
+    border-radius: 25px;
+    /* Sombra mais suave e espalhada */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito de "levitação" ao passar o mouse no card */
+.perfil:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Mantém a foto redonda */
+    border: 5px solid #c9381f; /* Borda grossa com sua cor principal */
+    object-fit: cover;
+    margin-bottom: 20px;
+    transition: 0.5s;
+}
+
+/* A foto gira levemente ao passar o mouse */
+img:hover {
+    transform: rotate(5deg);
+}
+
+h1 {
+    font-size: 26px;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+    text-transform: capitalize; /* Garante as iniciais maiúsculas */
+}
+
+p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Estilização da lista de habilidades (Badges) */
+/* Substitua qualquer regra de 'ul' ou 'li' por esta */
+.skills {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.skills li {
+    background-color: #fcebe8; /* Fundo suave */
+    color: #c9381f;           /* Cor do seu tema */
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid #f5b0a4;
+    transition: 0.3s;
+}
+
+.skills li:hover {
+    background-color: #c9381f;
+    color: white;
+    transform: scale(1.1);
+    cursor: default;
+}
+
+/* Links em formato de botões empilhados */
+/* Container dos botões */
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* Estilo unificado do botão */
+.links a {
+    text-decoration: none;
+    background-color: #1a1a1a;
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    
+    /* Flexbox para alinhar ícone e texto */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0; /* Começa sem espaço pro ícone */
+    
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Estilo do ícone escondido */
+.links a i {
+    font-size: 0;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+/* Efeito de Hover (Passar o mouse) */
+.links a:hover {
+    background-color: #c9381f; /* Cor de destaque */
+    transform: scale(1.05);    /* Cresce um pouco */
+    box-shadow: 0 8px 15px rgba(201, 56, 31, 0.3);
+    gap: 10px;                 /* Abre espaço para o ícone */
+}
+
+/* Faz o ícone aparecer no Hover */
+.links a:hover i {
+    font-size: 1.2rem;
+    opacity: 1;
+}
+
+
+
+
+/* Animação extra: as etiquetas crescem um pouco ao passar o mouse */

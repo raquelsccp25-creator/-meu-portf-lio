@@ -1,145 +1,173 @@
-/* Reset: remove margens padrão e garante que o tamanho dos elementos seja preciso */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 body {
-    /* Um gradiente suave que combina com o seu vermelho de destaque */
-    background: linear-gradient(135deg, #f5f7fa 0%, #c9381f22 100%);
+    background-color: #fdf2f0; /* Fundo rosado claro */
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    padding: 20px;
 }
 
-.perfil {
-    background-color: white;
-    padding: 40px;
-    width: 350px;
-    border-radius: 25px;
-    /* Sombra mais suave e espalhada */
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.portfolio-container {
+    display: flex;
+    flex-direction: column; /* Coloca tudo um embaixo do outro */
+    align-items: center;    /* Centraliza tudo horizontalmente */
+    text-align: center;     /* Centraliza o texto */
+    max-width: 500px;
+    width: 100%;
 }
 
-/* Efeito de "levitação" ao passar o mouse no card */
-.perfil:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-}
-
-img {
+.foto-perfil {
     width: 150px;
     height: 150px;
-    border-radius: 50%; /* Mantém a foto redonda */
-    border: 5px solid #c9381f; /* Borda grossa com sua cor principal */
+    border-radius: 50%;
+    border: 3px solid #e05c4c;
     object-fit: cover;
     margin-bottom: 20px;
-    transition: 0.5s;
-}
-
-/* A foto gira levemente ao passar o mouse */
-img:hover {
-    transform: rotate(5deg);
 }
 
 h1 {
-    font-size: 26px;
-    color: #1a1a1a;
-    margin-bottom: 5px;
-    text-transform: capitalize; /* Garante as iniciais maiúsculas */
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 10px;
 }
 
 p {
-    font-size: 14px;
-    color: #666;
+    color: #555;
     margin-bottom: 25px;
 }
 
-/* Estilização da lista de habilidades (Badges) */
-/* Substitua qualquer regra de 'ul' ou 'li' por esta */
+/* Habilidades - Centralizadas abaixo do parágrafo */
 .skills {
     list-style: none;
     display: flex;
-    justify-content: center;
     gap: 10px;
-    padding: 0;
-    margin: 20px 0;
+    justify-content: center; /* Garante que as tags fiquem no meio */
+    margin-bottom: 30px;
 }
 
 .skills li {
-    background-color: #fcebe8; /* Fundo suave */
-    color: #c9381f;           /* Cor do seu tema */
-    padding: 6px 15px;
+    border: 1px solid #e05c4c;
+    color: #e05c4c;
+    padding: 5px 15px;
     border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
-    border: 1px solid #f5b0a4;
-    transition: 0.3s;
+    font-size: 0.9rem;
 }
 
-.skills li:hover {
-    background-color: #c9381f;
-    color: white;
-    transform: scale(1.1);
-    cursor: default;
-}
-
-/* Links em formato de botões empilhados */
-/* Container dos botões */
+/* Links/Redes Sociais - Embaixo das habilidades */
 .links {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 10px;
+    flex-direction: column; /* Botões um embaixo do outro */
+    gap: 15px;
+    width: 100%;
+    max-width: 300px; /* Largura dos botões */
 }
 
-/* Estilo unificado do botão */
 .links a {
-    text-decoration: none;
     background-color: #1a1a1a;
     color: white;
-    padding: 14px;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    
-    /* Flexbox para alinhar ícone e texto */
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 0; /* Começa sem espaço pro ícone */
-    
-    position: relative;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease; /* Animação suave */
 }
 
-/* Estilo do ícone escondido */
-.links a i {
-    font-size: 0;
-    opacity: 0;
-    transition: all 0.3s ease;
-}
-
-/* Efeito de Hover (Passar o mouse) */
+/* Efeito ao passar o mouse */
 .links a:hover {
-    background-color: #c9381f; /* Cor de destaque */
-    transform: scale(1.05);    /* Cresce um pouco */
-    box-shadow: 0 8px 15px rgba(201, 56, 31, 0.3);
-    gap: 10px;                 /* Abre espaço para o ícone */
+    transform: translateY(-3px); /* Sobe um pouquinho */
+    background-color: #333;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
-/* Faz o ícone aparecer no Hover */
-.links a:hover i {
-    font-size: 1.2rem;
-    opacity: 1;
+/* 1. Prepara o ícone para ele conseguir se mexer */
+.links a i {
+    display: inline-block; 
+    transition: transform 0.3s ease; 
+}
+
+/* 2. Faz o LOGOTIPO pular e crescer quando o mouse passar no botão */
+/* Cor do GitHub (Preto/Cinza Escuro) */
+.links a[href*="github"]:hover i {
+    animation: balanco 0.5s ease-in-out infinite;
+    color: black;
+}
+
+/* Cor do LinkedIn (Azul clássico) */
+.links a[href*="linkedin"]:hover i {
+    animation: balanco 0.5s ease-in-out infinite;
+    color: #00aaff; 
+}
+
+/* Cor do Contato/E-mail (Azul Turquesa ou o azul que preferir) */
+.links a[href*="mailto"]:hover i {
+    animation: balanco 0.5s ease-in-out infinite;
+    color: #0ecef0d0;
 }
 
 
 
+/* Essa é a "coreografia" do balanço que o navegador precisa ler */
+@keyframes balanco {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(-15deg); }
+  75% { transform: rotate(10deg); }
+  100% { transform: rotate(0deg); }
+}
 
-/* Animação extra: as etiquetas crescem um pouco ao passar o mouse */
+.background-animado {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Garante que fique atrás de tudo */
+    background-color: #fdf2f0; /* Cor de fundo fixa */
+    overflow: hidden;
+}
+
+.background-animado span {
+    position: absolute;
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: rgba(249, 9, 9, 0.774); /* Vermelho bem clarinho e transparente */
+    bottom: -150px; /* Começa fora da tela (embaixo) */
+    animation: flutuar 20s linear infinite;
+    border-radius: 50%;
+}
+
+
+/* Espalhando e variando as bolhas */
+.background-animado span:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; }
+.background-animado span:nth-child(2) { left: 20%; width: 30px; height: 30px; animation-delay: 2s; animation-duration: 12s; }
+.background-animado span:nth-child(3) { left: 70%; width: 50px; height: 50px; animation-delay: 4s; }
+.background-animado span:nth-child(4) { left: 45%; width: 100px; height: 100px; animation-delay: 0s; animation-duration: 18s; }
+.background-animado span:nth-child(5) { left: 85%; width: 40px; height: 40px; animation-delay: 1s; }
+.background-animado span:nth-child(6) { left: 33%; width: 25px; height: 25px; animation-delay: 6s; }
+
+/* A "receita" do movimento: subir e girar sumindo aos poucos */
+@keyframes flutuar {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+

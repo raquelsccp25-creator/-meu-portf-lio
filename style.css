@@ -6,7 +6,7 @@
 }
 
 body {
-    background-color: #fdf2f0; /* Fundo rosado claro */
+    background-color: #fdf2f0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -16,9 +16,9 @@ body {
 
 .portfolio-container {
     display: flex;
-    flex-direction: column; /* Coloca tudo um embaixo do outro */
-    align-items: center;    /* Centraliza tudo horizontalmente */
-    text-align: center;     /* Centraliza o texto */
+    flex-direction: column; 
+    align-items: center;    
+    text-align: center;    
     max-width: 1000px;
     width: 100%;
 }
@@ -43,12 +43,12 @@ p {
     margin-bottom: 25px;
 }
 
-/* Habilidades - Centralizadas abaixo do parágrafo */
+
 .skills {
     list-style: none;
     display: flex;
     gap: 10px;
-    justify-content: center; /* Garante que as tags fiquem no meio */
+    justify-content: center; 
     margin-bottom: 30px;
 }
 
@@ -60,13 +60,13 @@ p {
     font-size: 0.9rem;
 }
 
-/* Links/Redes Sociais - Embaixo das habilidades */
+
 .links {
     display: flex;
-    flex-direction: column; /* Botões um embaixo do outro */
+    flex-direction: column;
     gap: 15px;
     width: 100%;
-    max-width: 300px; /* Largura dos botões */
+    max-width: 300px; 
 }
 
 .links a {
@@ -79,36 +79,36 @@ p {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    transition: all 0.3s ease; /* Animação suave */
+    transition: all 0.3s ease;
 }
 
-/* Efeito ao passar o mouse */
+
 .links a:hover {
-    transform: translateY(-3px); /* Sobe um pouquinho */
+    transform: translateY(-3px); 
     background-color: #333;
     box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
-/* 1. Prepara o ícone para ele conseguir se mexer */
+
 .links a i {
     display: inline-block; 
     transition: transform 0.3s ease; 
 }
 
-/* 2. Faz o LOGOTIPO pular e crescer quando o mouse passar no botão */
-/* Cor do GitHub (Preto/Cinza Escuro) */
+
+
 .links a[href*="github"]:hover i {
     animation: balanco 0.5s ease-in-out infinite;
     color: black;
 }
 
-/* Cor do LinkedIn (Azul clássico) */
+
 .links a[href*="linkedin"]:hover i {
     animation: balanco 0.5s ease-in-out infinite;
     color: #00aaff; 
 }
 
-/* Cor do Contato/E-mail (Azul Turquesa ou o azul que preferir) */
+
 .links a[href*="mailto"]:hover i {
     animation: balanco 0.5s ease-in-out infinite;
     color: #0ecef0d0;
@@ -116,7 +116,7 @@ p {
 
 
 
-/* Essa é a "coreografia" do balanço que o navegador precisa ler */
+
 @keyframes balanco {
   0% { transform: rotate(0deg); }
   25% { transform: rotate(15deg); }
@@ -131,8 +131,8 @@ p {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: -1; /* Garante que fique atrás de tudo */
-    background-color: #fdf2f0; /* Cor de fundo fixa */
+    z-index: -1; 
+    background-color: #fdf2f0; 
     overflow: hidden;
 }
 
@@ -141,14 +141,14 @@ p {
     display: block;
     width: 20px;
     height: 20px;
-    background: rgba(249, 9, 9, 0.774); /* Vermelho bem clarinho e transparente */
-    bottom: -150px; /* Começa fora da tela (embaixo) */
+    background: rgba(249, 9, 9, 0.774); 
+    bottom: -150px;
     animation: flutuar 20s linear infinite;
     border-radius: 50%;
 }
 
 
-/* Espalhando e variando as bolhas */
+
 .background-animado span:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; }
 .background-animado span:nth-child(2) { left: 20%; width: 30px; height: 30px; animation-delay: 2s; animation-duration: 12s; }
 .background-animado span:nth-child(3) { left: 70%; width: 50px; height: 50px; animation-delay: 4s; }
@@ -156,7 +156,7 @@ p {
 .background-animado span:nth-child(5) { left: 85%; width: 40px; height: 40px; animation-delay: 1s; }
 .background-animado span:nth-child(6) { left: 33%; width: 25px; height: 25px; animation-delay: 6s; }
 
-/* A "receita" do movimento: subir e girar sumindo aos poucos */
+
 @keyframes flutuar {
      0% {
         transform: translateY(0) rotate(0deg);
@@ -185,14 +185,14 @@ p {
     padding: 20px;
     flex: 1 1 220px;
     max-width: 250px;
-    padding: 15px; /* diminui o espaço interno também */
+    padding: 15px;
     width: auto !important;
 }
    
 
 .projeto-card h2{
     margin: 0 0 15px 0;
-    font-size: 24px; /* Diminuí de 35px para 24px para caber no card */
+    font-size: 24px; 
     margin-bottom: 15px;
     color: #333;
 }
@@ -209,7 +209,7 @@ h2{
 p strong{
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     font-size: 18px;
-    display: block;  /* Faz o título ocupar a linha dele */
+    display: block;  
     margin-bottom: 10px;
 }
 button{
@@ -231,7 +231,7 @@ p{
 .titulo-secao {
    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
    margin-top: 20px;
-   margin-bottom: 40px; /* 👈 ISSO AQUI resolve */
+   margin-bottom: 40px; 
    padding: 10px;
    font-size: 50px;
    border-bottom: 3px solid #FF0000;
